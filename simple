@@ -1,0 +1,49 @@
+<html>
+<head>
+<title>Single Page Application using JavaScript</title>
+</head>
+<script>
+var pages = {
+'home': "Welcome to Hiringhood. This is our home page!<br/><br/><img src='AI.jpg' style='width:500px;' />",
+'aboutus' :"Our About Us page.<br/><br/><img src='Google.jpg' style='width:500px;' />",
+'services': 'Our Services page'<br><img src='AIL.jpg' style='width:500px;' />,
+'contact' :'Our Contact Us page'<br><img src='IAI.jpg' style='width:500px;' />,
+ };
+function getPageContent(page){
+var contentToReturn;
+switch(page){
+case 'home':
+    contentToReturn = pages.home;
+    break;
+case 'about-us':
+    contentToReturn= pages.aboutus;
+    break;
+case 'services':
+    contentToReturn = pages.services;
+    break;
+case 'contact':
+    contentToReturn = pages.contact;
+    break;
+default:
+    contentToReturn = pages.home;
+    break;
+}
+ document.getElementById('content').innerHTML = contentToReturn;
+}</script>
+<body onload="getPageContent('home')">
+<div style="width: 10%; float: left; background: #eee; height: 100%;">
+    <ul>
+      <li style="line-height: 50px;">
+        <a href="#" onclick="getPageContent('home')">Home</a></li>
+      <li style="line-height: 50px;">
+        <a href="#" onclick="getPageContent('about-us')">About Us</a></li>
+      <li style="line-height: 50px;">
+        <a href="#" onclick="getPageContent('services')">Services</a></li>
+      <li style="line-height: 50px;">
+        <a href="#" onclick="getPageContent('contact')">Contact Us</a></li>
+    </ul>
+</div>
+<div style="width: 90%;float: right; background: #999;color:#fff; height: 100%; font-size: 50px;"><p style="margin-left: 50px;"
+id="content"><p></div>
+</body>
+</html>
